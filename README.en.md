@@ -10,7 +10,7 @@ The first launch is in Simplified Chinese. **Open the globe menu on the lock scr
 
 简体中文 · 繁體中文 · English · 日本語 · 한국어 · Français · Deutsch · Español
 
-- The calendar, password-action tooltips and validation messages follow the app language. Enter amounts without thousands separators: `9.99` in English, or `9,99` in German, French and Spanish.
+- The calendar, password-action tooltips and validation messages follow the app language. For decimals, enter `9.99` in English or `9,99` in German, French and Spanish. **Enter twelve thousand as `12000`**, without a thousands separator: this version saves `12.000` as `12` even in German and Spanish.
 - Changing language does not translate a saved username, password, note or service name, or rewrite an encrypted backup. Built-in choices can display translated labels without changing their stored values.
 - The globe menu controls the **app**, not the operating system. Android launcher labels follow the device language. The iOS home-screen name and the native Linux window title are currently in Simplified Chinese.
 
