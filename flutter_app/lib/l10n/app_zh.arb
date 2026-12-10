@@ -1,0 +1,482 @@
+{
+  "@@locale": "zh",
+  "useNewMaster": "主密码已修改。请用新密码解锁。",
+  "useOriginalMaster": "修改未完成。请用原主密码解锁。",
+  "recoverLocalCopy": "用当前输入的密码恢复本地副本",
+  "recoverLocalWarning": "副本可能缺少最近的更改。验证成功后将恢复副本，并另外保留恢复前的加密主文件。",
+  "amountFormat": "请输入不带千位分隔符的金额，例如 9.99。",
+  "clearDate": "清除日期",
+  "appName": "本地账号管理器",
+  "vaultTag": "离线加密保险库",
+  "language": "界面语言",
+  "system": "跟随系统",
+  "overview": "总览",
+  "search": "搜索",
+  "security": "安全与备份",
+  "accounts": "账号密码",
+  "account": "账号",
+  "cards": "银行卡",
+  "card": "银行卡",
+  "subscriptions": "AI 订阅",
+  "subscription": "订阅",
+  "servers": "VPS 服务器",
+  "server": "VPS",
+  "reminders": "提醒与定期事项",
+  "reminder": "提醒",
+  "createKind": "新建{kind}",
+  "@createKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "editKind": "编辑{kind}",
+  "@editKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteKind": "删除{kind}",
+  "@deleteKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "emptyKind": "还没有{kind}",
+  "@emptyKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "noKind": "没有匹配的{kind}",
+  "@noKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "addHint": "使用右下角按钮新建记录。",
+  "findKind": "搜索{kind}",
+  "@findKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "groupCount": "{kind}（{n}）",
+  "@groupCount": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "created": "已创建{kind}",
+  "@created": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "saved": "已保存{kind}",
+  "@saved": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "synced": "{result}，已同步应用内续费提醒",
+  "@synced": {
+    "placeholders": {
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "moveTrash": "将“{name}”移入回收站？可以在「安全与备份」中恢复。",
+  "@moveTrash": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "trashMoved": "已移入回收站",
+  "favorite": "收藏",
+  "unfavorite": "取消收藏",
+  "complete": "完成并顺延",
+  "more": "更多操作",
+  "details": "查看详情",
+  "edit": "编辑",
+  "delete": "删除",
+  "cancel": "取消",
+  "close": "关闭",
+  "save": "保存",
+  "saving": "保存中",
+  "ok": "确定",
+  "reminderUpdated": "提醒已更新",
+  "overdue": "逾期",
+  "dueToday": "今天到期",
+  "weekAhead": "未来 7 天",
+  "renewMonth": "30 天内续费",
+  "recordCounts": "记录数量",
+  "upcoming": "即将到期",
+  "noOpen": "暂无待处理提醒",
+  "daysLate": "{date} · 已逾期 {n} 天",
+  "@daysLate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "todayDate": "{date} · 今天到期",
+  "@todayDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "daysUntil": "{date} · {n} 天后",
+  "@daysUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "anySearch": "搜索所有类型：账号、银行卡、订阅、VPS、提醒",
+  "searchHint": "输入关键字，跨所有类型搜索非秘密字段",
+  "noResults": "没有匹配的记录",
+  "clearSearch": "清除搜索",
+  "setup": "创建本地保险库",
+  "unlockTitle": "解锁保险库",
+  "localOnly": "数据只保存在这台设备上，并使用主密码加密。",
+  "master": "主密码",
+  "passHint": "至少 8 个可打印 ASCII 字符，建议 12 位以上",
+  "pasteOriginal": "可粘贴原主密码",
+  "confirmMaster": "确认主密码",
+  "working": "正在处理",
+  "createEnter": "创建并进入",
+  "unlock": "解锁",
+  "restoreBackup": "从加密备份恢复",
+  "lostWarning": "忘记主密码无法找回数据。请使用长密码，并定期导出加密备份。",
+  "backupPassDialog": "输入备份密码",
+  "backupPass": "备份加密密码",
+  "chooseBackup": "选择加密备份",
+  "restore": "恢复",
+  "lock": "立即锁定",
+  "tools": "安全工具",
+  "audit": "密码安全检查",
+  "auditHint": "在本机查找较弱或重复使用的密码",
+  "trash": "回收站",
+  "trashHint": "找回误删的记录",
+  "changeMaster": "修改主密码",
+  "changeHint": "更换解锁密码；忘记主密码无法找回",
+  "encryptedBackup": "加密备份",
+  "exportBackup": "导出加密备份",
+  "exportHint": "将密文副本保存到你选择的位置",
+  "importBackup": "导入备份",
+  "importHint": "用备份密码打开，再选择合并或替换",
+  "storage": "存储位置",
+  "fileOnDevice": "此设备上的加密文件",
+  "licenses": "查看第三方许可",
+  "licenseHint": "字体、框架和依赖的授权声明",
+  "session": "保险库会话",
+  "unlocked": "已解锁",
+  "minutes": " 分钟",
+  "idleLock": "无操作后自动锁定",
+  "exportCancelled": "已取消导出",
+  "exported": "加密备份已导出",
+  "imported": "备份导入完成",
+  "passwordChanged": "主密码已修改",
+  "importTitle": "导入加密备份",
+  "merge": "合并",
+  "mergeHint": "按修订号保留较新记录",
+  "replace": "替换",
+  "replaceHint": "用备份内容覆盖当前记录",
+  "importAction": "导入",
+  "currentMaster": "当前主密码",
+  "newMaster": "新主密码",
+  "confirmNew": "确认新主密码",
+  "change": "修改",
+  "newShort": "新主密码至少需要 8 个字符",
+  "newMismatch": "两次输入的新密码不一致",
+  "mismatch": "两次输入的主密码不一致",
+  "noPasswords": "暂无可检查的密码",
+  "auditCounts": "检查了 {total} 个密码字段：{weak} 个较弱，{reused} 个重复",
+  "@auditCounts": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "weak": {
+        "type": "int"
+      },
+      "reused": {
+        "type": "int"
+      }
+    }
+  },
+  "auditScope": "仅在本机检查账号密码、SSH 密码和私钥口令，不查询泄露数据库。",
+  "auditAdvice": "先在对应服务修改密码，再更新这里的记录。",
+  "weak": "较弱",
+  "reused": "重复使用",
+  "editRecord": "编辑记录",
+  "trashEmpty": "回收站为空",
+  "deletedCount": "{n} 条已删除记录",
+  "@deletedCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "trashDetail": "记录仍保存在加密保险库和备份中。恢复只影响所选记录，不会恢复已解除的提醒关联。",
+  "deletedOn": "{kind} · {date} 删除",
+  "@deletedOn": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "unknownDate": "日期未知",
+  "restored": "已恢复到原分类",
+  "name": "名称",
+  "bank": "银行",
+  "type": "类型",
+  "lastFour": "后四位",
+  "cardNumber": "完整卡号",
+  "expiry": "有效期",
+  "billingAddress": "账单地址",
+  "notes": "备注",
+  "user": "用户名",
+  "url": "网址",
+  "category": "分类",
+  "password": "密码",
+  "totpSecret": "二次验证密钥",
+  "service": "服务名称",
+  "plan": "套餐",
+  "cost": "费用",
+  "currency": "币种",
+  "billingCycle": "计费周期",
+  "renewalDate": "续费日期",
+  "payment": "支付方式",
+  "hintAccount": "账号提示",
+  "status": "状态",
+  "syncRenewal": "本次保存时创建或更新续费提醒",
+  "provider": "服务商",
+  "region": "地区",
+  "ip": "IP 地址",
+  "port": "SSH 端口",
+  "sshPassword": "SSH 密码",
+  "privateKey": "SSH 私钥",
+  "passphrase": "私钥口令",
+  "title": "标题",
+  "description": "说明",
+  "dueDate": "到期日期",
+  "repeat": "循环",
+  "interval": "循环间隔",
+  "linked": "关联记录",
+  "unnamed": "未命名",
+  "debit": "借记卡",
+  "credit": "信用卡",
+  "prepaid": "预付卡",
+  "other": "其他",
+  "bankTransfer": "银行转账",
+  "balance": "账户余额",
+  "giftCard": "礼品卡",
+  "alipay": "支付宝",
+  "weChatPay": "微信支付",
+  "free": "免费版",
+  "personal": "个人版",
+  "pro": "专业版",
+  "team": "团队版",
+  "enterprise": "企业版",
+  "metered": "按量计费",
+  "active": "使用中",
+  "paused": "暂停",
+  "cancelled": "已取消",
+  "running": "运行中",
+  "stopped": "已停止",
+  "retired": "已下线",
+  "openStatus": "待处理",
+  "done": "已完成",
+  "oneOff": "不循环",
+  "noRepeat": "不重复",
+  "daily": "每天",
+  "weekly": "每周",
+  "monthly": "每月",
+  "quarterly": "每季度",
+  "halfYear": "每半年",
+  "yearly": "每年",
+  "customDays": "自定义天数",
+  "everyDays": "每 {n} 天",
+  "@everyDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "everyWeeks": "每 {n} 周",
+  "@everyWeeks": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "everyMonths": "每 {n} 个月",
+  "@everyMonths": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "everyYears": "每 {n} 年",
+  "@everyYears": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "exampleCard": "例如：工资卡",
+  "exampleCategory": "例如：工作、AI、邮箱",
+  "exampleInterval": "例如每 2 周填 2",
+  "otherManual": "其他（手动输入）",
+  "chooseOrType": "选择或直接输入",
+  "chooseField": "选择{field}",
+  "@chooseField": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "keepReminder": "不勾选将保留已有提醒。",
+  "pickRenewalFirst": "请先选择续费日期。",
+  "inAppOnly": "仅在 App 内显示，关闭后不会弹出系统通知。",
+  "unknownRule": "已保留原规则；请选择支持的循环后再顺延。",
+  "originalValue": "原值：{value}",
+  "@originalValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "dateHint": "仅在 App 内提醒，退出后不通知。",
+  "chooseDate": "选择日期",
+  "billingHint": "非预设计费周期仅按续费日提醒一次。",
+  "statusHint": "仅「待处理」计入总览的到期提醒。",
+  "noLink": "不关联记录",
+  "keepLink": "保留原关联（记录不可用）",
+  "linkHint": "其他事项可不关联，在「说明」中填写。",
+  "requiredField": "必填",
+  "needDate": "请先选择续费日期",
+  "invalidTotp": "请输入 Base32 密钥或有效的 otpauth://totp 链接",
+  "needNumber": "请输入数字",
+  "positiveInterval": "循环间隔必须是正整数",
+  "invalidDate": "日期格式无效",
+  "noDetail": "没有可显示的详情",
+  "lastCompleted": "上次完成",
+  "createdAt": "创建时间",
+  "updatedAt": "更新时间",
+  "show": "显示",
+  "hide": "隐藏",
+  "showPassword": "显示密码",
+  "hidePassword": "隐藏密码",
+  "copy": "复制",
+  "copied": "已复制",
+  "copiedSecret": "已复制，90 秒后尝试清除",
+  "copyFailed": "复制失败，请重试",
+  "generator": "生成随机密码",
+  "generated": "生成的密码",
+  "regenerate": "重新生成",
+  "length": "长度 {n}",
+  "@length": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "digits": "包含数字",
+  "symbols": "包含符号",
+  "excludeSimilar": "排除易混淆字符",
+  "similarHint": "不用 I、l、1、L、o、0、O",
+  "usePassword": "使用此密码",
+  "veryWeak": "很弱",
+  "weakGrade": "弱",
+  "medium": "中等",
+  "strong": "强",
+  "veryStrong": "很强",
+  "totpInvalid": "无法生成验证码，请检查密钥或 otpauth 链接。原始内容仍保留。",
+  "totp": "二次验证码",
+  "showCode": "显示验证码",
+  "hideCode": "隐藏验证码",
+  "copyCode": "复制验证码",
+  "basics": "基本信息",
+  "secrets": "安全凭据",
+  "billing": "账单",
+  "schedule": "日程",
+  "extras": "补充",
+  "renewTitle": "{name} 续费",
+  "@renewTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "autoRenew": "自动创建的续费提醒",
+  "noSession": "保险库尚未解锁",
+  "alreadyExists": "已存在保险库，请先解锁",
+  "conflict": "记录状态已改变，请重新打开",
+  "reminderChanged": "提醒已更新，请查看当前到期日",
+  "lockedAgain": "保险库已锁定，请重新解锁",
+  "shortPassword": "主密码至少需要 8 个字符",
+  "asciiPassword": "新主密码只支持可打印的英文、数字、空格和符号",
+  "renewalFirst": "请先选择续费日期，再同步续费提醒",
+  "unsupportedRule": "暂不支持这条提醒的循环规则，请先编辑循环再完成",
+  "badPassword": "主密码错误或备份文件已损坏",
+  "badFile": "保险库或备份文件格式无效",
+  "ioError": "无法读写文件，请检查存储空间、文件权限或其他已打开的窗口",
+  "retry": "操作未完成，请重试；如问题持续，请保留现有保险库和备份",
+  "badCrypto": "不支持或无效的保险库加密参数",
+  "noRecovery": "保险库文件损坏，未找到可用的本地副本",
+  "otherWindow": "保险库已被其他窗口更改，请锁定后重新解锁",
+  "inTrash": "记录已移入回收站，请先恢复",
+  "notInTrash": "记录已不在回收站",
+  "recentEntries": "最近更新",
+  "starredEntries": "收藏夹",
+  "noStarred": "还没有收藏，点记录旁的星标即可添加。"
+}

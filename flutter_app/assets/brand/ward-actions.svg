@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="48" viewBox="0 0 144 48" fill="none" stroke="#154641" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+  <title>Ward Actions / 24 unit masters</title>
+  <g id="credential" data-code="e901">
+    <path d="M5 5.5h11l4.5 4.5v6.5a2 2 0 0 1-2 2h-14a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z"/>
+    <circle cx="7.5" cy="12" r="1.3" fill="#154641" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="#154641" stroke="none"/><circle cx="16.5" cy="12" r="1.3" fill="#154641" stroke="none"/>
+  </g>
+  <g id="lock" data-code="e902" transform="translate(24)">
+    <path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3 M6 10h10.5l2.5 2.5v6.2a1.8 1.8 0 0 1-1.8 1.8H6A1.8 1.8 0 0 1 4.2 18.7v-6.9A1.8 1.8 0 0 1 6 10Z M11.7 14.2v2.2"/>
+  </g>
+  <g id="unlock" data-code="e903" transform="translate(48)">
+    <path d="M7.5 10V7a4.5 4.5 0 0 1 8.9-1 M6 10h10.5l2.5 2.5v6.2a1.8 1.8 0 0 1-1.8 1.8H6A1.8 1.8 0 0 1 4.2 18.7v-6.9A1.8 1.8 0 0 1 6 10Z M11.7 14.2v2.2"/>
+  </g>
+  <g id="reveal" data-code="e904" transform="translate(72)">
+    <path d="M2.2 12c2.6-4 5.9-6.4 9.8-6.4s7.2 2.4 9.8 6.4c-2.6 4-5.9 6.4-9.8 6.4S4.8 16 2.2 12Z"/>
+    <circle cx="12" cy="12" r="2.7" fill="#154641" stroke="none"/>
+  </g>
+  <g id="conceal" data-code="e905" transform="translate(96)">
+    <path d="M2.5 8.2c2.4 3.7 5.8 5.8 9.5 5.8s7.1-2.1 9.5-5.8 M5.7 12l-2.1 3 M12 14.3v3.9 M18.3 12l2.1 3"/>
+  </g>
+  <g id="generate" data-code="e906" transform="translate(120)">
+    <path d="M10.3 8H5a2.5 2.5 0 0 0-2.5 2.5v6A2.5 2.5 0 0 0 5 19h12.5a2.5 2.5 0 0 0 2.5-2.5v-2"/>
+    <path fill="#154641" stroke="none" d="M17.4 1.7l1.4 4 4 1.5-4 1.5-1.4 4-1.5-4-4-1.5 4-1.5Z"/>
+    <circle cx="7.2" cy="13.6" r="1.2" fill="#154641" stroke="none"/><circle cx="12" cy="13.6" r="1.2" fill="#154641" stroke="none"/>
+  </g>
+  <g id="regenerate" data-code="e907" transform="translate(0 24)">
+    <path d="M20.1 10a8.2 8.2 0 1 0-.9 6.3 M20.4 4.7v5.6h-5.6"/>
+    <circle cx="9.1" cy="12.3" r="1.1" fill="#154641" stroke="none"/><circle cx="13.3" cy="12.3" r="1.1" fill="#154641" stroke="none"/>
+  </g>
+  <g id="copy" data-code="e908" transform="translate(24 24)">
+    <path d="M7 16H5.3a2 2 0 0 1-2-2V4.8a2 2 0 0 1 2-2h8 M10.4 6.6h6.7l3.6 3.6v9.1a2 2 0 0 1-2 2h-8.3a2 2 0 0 1-2-2V8.6a2 2 0 0 1 2-2Z"/>
+  </g>
+  <g id="done" data-code="e909" transform="translate(48 24)">
+    <path stroke-width="2.35" d="m3.8 12.5 5.3 5.2L20.4 6.2"/>
+  </g>
+  <g id="audit" data-code="e90a" transform="translate(72 24)">
+    <path d="M12 2.5c2.3 1.6 4.8 2.5 8 3v6.1c0 4.4-3.1 7.7-8 10-4.9-2.3-8-5.6-8-10V5.5c3.2-.5 5.7-1.4 8-3Z M7.3 12.3h2.2l1.8-3.3 2 6 1.6-3h1.8"/>
+  </g>
+  <g id="rekey" data-code="e90b" transform="translate(96 24)">
+    <path d="M4.1 10.2a8.3 8.3 0 0 1 14.1-4.6L20 7.3 M20.1 2.9v4.6h-4.6 M16.1 15.6l-6 6H6.4v-3.3l2-2h2v-2l2.3-2.2a4 4 0 1 1 3.4 3.5Z"/>
+    <circle cx="16.7" cy="11.3" r="1" fill="#154641" stroke="none"/>
+  </g>
+  <g id="otp" data-code="e90c" transform="translate(120 24)">
+    <path d="M9 2.4h6 M12 2.7v2.5 M18 6.7l1.8-1.8 M20.3 13.2a8.3 8.3 0 1 1-16.6 0 8.3 8.3 0 1 1 16.6 0Z M12 8.2v4.3l2.7 1.6"/>
+  </g>
+</svg>

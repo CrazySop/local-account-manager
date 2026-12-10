@@ -1,0 +1,47 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+data/
+*.log
+local-account-backup-*.json
+
+# Local tooling, historical review packets and the retired web prototype.
+/.agents/
+/AGENTS.md
+/app/
+/tests/
+/requirements*.txt
+/run_app.*
+/run_dev.*
+/OPUS-REVIEW-*
+/REVIEW-*
+/review-report*.md
+/*.zip
+
+# Local delivery notes link to installers and galleries not stored in Git;
+# GitHub displays .github/README.md, with README.en.md as its English counterpart.
+/README.md
+/flutter_app/README.md
+**/.codex_tmp/
+**/.tmp/
+**/build/
+**/dist/
+**/.vscode/
+**/.env
+**/.env.*
+**/vault.json*
+*.sqlite*
+*.db
+*.bak
+*.pre-recovery.enc
+*.apk
+*.aab
+*.exe
+*.p12
+*.pfx
+*.pem
+*.jks
+*.keystore
+key.properties
+local.properties

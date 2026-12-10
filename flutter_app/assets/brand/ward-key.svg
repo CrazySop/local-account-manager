@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100">
+  <title>Ward Key</title>
+  <defs>
+    <linearGradient id="enamel" x1="0%" y1="0%" x2="78%" y2="100%">
+      <stop stop-color="#35716A"/>
+      <stop offset=".48" stop-color="#174844"/>
+      <stop offset="1" stop-color="#092C2F"/>
+    </linearGradient>
+    <linearGradient id="ceramic" x1="0%" y1="0%" x2="85%" y2="100%">
+      <stop stop-color="#FFFCED"/>
+      <stop offset="1" stop-color="#D9EBD8"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0%" y1="0%" x2="90%" y2="100%">
+      <stop stop-color="#F9D595"/>
+      <stop offset="1" stop-color="#E7AB64"/>
+    </linearGradient>
+    <path id="micro-body" d="M30 21H64L76 32V40Q76 51 65 51H57V61H68V71H59V77L52 84H43V51H30Q18 51 18 39V33Q18 21 30 21Z M36.6 36a4.8 4.8 0 1 0-9.6 0a4.8 4.8 0 1 0 9.6 0Z M52 36a4.8 4.8 0 1 0-9.6 0a4.8 4.8 0 1 0 9.6 0Z M67.4 36a4.8 4.8 0 1 0-9.6 0a4.8 4.8 0 1 0 9.6 0Z"/>
+    <path id="micro-bit" d="M43 64L57 55V61H68V71H59V77L52 84H43Z"/>
+  </defs>
+  <g id="tile">
+    <rect x="2" y="2" width="96" height="96" rx="22" fill="url(#enamel)"/>
+    <rect x="2.7" y="2.7" width="94.6" height="94.6" rx="21.3" fill="none" stroke="#C4E3CD" stroke-opacity=".26" stroke-width="1.2"/>
+  </g>
+  <g id="key" transform="rotate(-34 50 50)">
+    <path id="body" fill="url(#ceramic)" fill-rule="evenodd" d="M32 22H64L75 33V40Q75 51 64 51H56V60H66V67H59V72H65V78L59 84H45V51H32Q20 51 20 39V34Q20 22 32 22Z M37.2 36.5a4.2 4.2 0 1 0-8.4 0a4.2 4.2 0 1 0 8.4 0Z M51.2 36.5a4.2 4.2 0 1 0-8.4 0a4.2 4.2 0 1 0 8.4 0Z M65.2 36.5a4.2 4.2 0 1 0-8.4 0a4.2 4.2 0 1 0 8.4 0Z"/>
+    <path id="bit" fill="url(#brass)" d="M45 64L56 55V60H66V67H59V72H65V78L59 84H45Z"/>
+  </g>
+</svg>
