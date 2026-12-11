@@ -90,6 +90,7 @@ String schemaLabel(AppLocalizations l, String source) => switch (source) {
     '无法读写文件，请检查存储空间、文件权限或其他已打开的窗口' => l.ioError,
     '显示' => l.show,
     '显示密码' => l.showPassword,
+    '日期格式无效' => l.invalidDate,
     '暂不支持这条提醒的循环规则，请先编辑循环再完成' => l.unsupportedRule,
     '暂停' => l.paused,
     '有效期' => l.expiry,

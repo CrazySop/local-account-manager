@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../l10n/language.dart';
 import '../l10n/schema_labels.dart';
 import '../core/password_audit.dart';
+import '../core/recurrence.dart';
 import '../core/vault_models.dart';
 import '../state/vault_controller.dart';
 import 'entry_config.dart';
@@ -104,12 +105,13 @@ class VaultToolPage extends StatelessWidget {
         }
         final entry = deleted[index - 1];
         final config = entryConfigs[entry.type]!;
-        final time = DateTime.tryParse(entry.deletedAt!)?.toLocal().toIso8601String().split('T').first;
+        final raw = entry.deletedAt!;
+        final time = parseDate(raw)?.toLocal().toIso8601String().split('T').first ?? raw;
         return Card(
           child: ListTile(
             leading: Icon(config.icon),
             title: Text(config.titleOf(entry, context.l10n)),
-            subtitle: Text(context.l10n.deletedOn(config.singular(context.l10n), time == null ? context.l10n.unknownDate : displayDate(context, time))),
+            subtitle: Text(context.l10n.deletedOn(config.singular(context.l10n), time.isEmpty ? context.l10n.unknownDate : displayDate(context, time))),
             trailing: TextButton(onPressed: () => _restore(context, entry), child: Text(context.l10n.restore)),
           ),
         );

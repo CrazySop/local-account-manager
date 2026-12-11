@@ -10,6 +10,28 @@ class AppLocalizationsDe extends AppLocalizations {
   AppLocalizationsDe([String locale = 'de']) : super(locale);
 
   @override
+  String get browserLink => 'Browserverbindung';
+
+  @override
+  String get browserHint => 'Chrome oder Edge für diese Sitzung koppeln.';
+
+  @override
+  String get browserHelp =>
+      'Aktiviere die Verbindung und füge den Kopplungscode in die Erweiterung ein. Der Code erlaubt Zugriff auf passende Logins. Nicht weitergeben. Beim Sperren oder nach 15 Minuten endet die Verbindung.';
+
+  @override
+  String get pairCode => 'Kopplungscode dieser Sitzung';
+
+  @override
+  String get copyPairCode => 'Kopplungscode kopieren';
+
+  @override
+  String get browserStart => 'Verbindung aktivieren';
+
+  @override
+  String get browserStop => 'Trennen';
+
+  @override
   String get useNewMaster =>
       'Passwort geändert. Verwenden Sie Ihr neues Master-Passwort.';
 

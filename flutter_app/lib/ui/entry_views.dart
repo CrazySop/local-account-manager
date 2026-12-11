@@ -5,6 +5,7 @@ import '../l10n/app_localizations.dart';
 import '../l10n/language.dart';
 import '../l10n/schema_labels.dart';
 import '../core/password_audit.dart';
+import '../core/recurrence.dart';
 import '../core/totp.dart';
 import '../core/vault_models.dart';
 import '../state/vault_controller.dart';
@@ -274,6 +275,7 @@ class _EntryEditorDialogState extends State<EntryEditorDialog> with SingleTicker
   String? _saveError;
   bool _saving = false;
   bool _currencyChosen = false;
+  bool _amountNeedsEdit = false;
 
   bool _initialized = false;
   AppLocalizations? _lastLanguage;
@@ -287,9 +289,14 @@ class _EntryEditorDialogState extends State<EntryEditorDialog> with SingleTicker
       if (old.localeName != strings.localeName) {
         for (final field in widget.config.fields) {
           final input = _controllers[field.key];
-          if (input != null && field.key == 'cost') {
+          if (input != null && field.key == 'cost' && input.text.isNotEmpty && !_amountNeedsEdit) {
             final value = parseAmount(input.text, old.localeName);
-            if (value != null) input.text = displayAmount(value, strings.localeName);
+            if (value == null) {
+              // A locale switch must not make an ambiguous draft silently valid.
+              _amountNeedsEdit = true;
+            } else {
+              input.text = displayAmount(value, strings.localeName);
+            }
           }
           if (input != null && (field.allowCustom || field.suggestions.isNotEmpty)) {
             final picked = _pickedSuggestions[field.key];
@@ -599,7 +606,8 @@ class _EntryEditorDialogState extends State<EntryEditorDialog> with SingleTicker
           decoration: InputDecoration(
             labelText: field.required ? '${schemaLabel(context.l10n, field.label)} *' : schemaLabel(context.l10n, field.label),
             hintText: MaterialLocalizations.of(context).dateHelpText,
-            helperText: field.key == 'dueDate' ? context.l10n.dateHint : null,
+            helperText: controller.text.isNotEmpty && parseDate(controller.text) == null
+                ? context.l10n.invalidDate : field.key == 'dueDate' ? context.l10n.dateHint : null,
             helperMaxLines: 2,
             suffixIcon: Row(mainAxisSize: MainAxisSize.min, children: [
               if (!field.required && controller.text.isNotEmpty) IconButton(
@@ -624,7 +632,10 @@ class _EntryEditorDialogState extends State<EntryEditorDialog> with SingleTicker
         final multiline = isMultiline && !obscure;
         final input = TextFormField(
           controller: controller,
-          onChanged: (_) => EditingActivity.report(context),
+          onChanged: (_) {
+            if (field.key == 'cost') _amountNeedsEdit = false;
+            EditingActivity.report(context);
+          },
           obscureText: obscure,
           readOnly: isMultiline && obscure,
           minLines: multiline ? 2 : 1,
@@ -734,7 +745,7 @@ class _EntryEditorDialogState extends State<EntryEditorDialog> with SingleTicker
   }
 
   Future<void> _pickDate(TextEditingController controller) async {
-    final initial = DateTime.tryParse(controller.text) ?? DateTime.now().add(const Duration(days: 7));
+    final initial = parseDate(controller.text) ?? DateTime.now().add(const Duration(days: 7));
     final picked = await showDatePicker(
       context: context,
       initialDate: initial,
@@ -770,7 +781,7 @@ class _EntryEditorDialogState extends State<EntryEditorDialog> with SingleTicker
     }
     if (text.isNotEmpty && field.kind == FieldKind.number) {
       if (field.key == 'cost') {
-        if (parseAmount(text, context.l10n.localeName) == null) return context.l10n.amountFormat;
+        if (_amountNeedsEdit || parseAmount(text, context.l10n.localeName) == null) return context.l10n.amountFormat;
       } else if (num.tryParse(text)?.isFinite != true) {
         return context.l10n.needNumber;
       }
@@ -778,7 +789,7 @@ class _EntryEditorDialogState extends State<EntryEditorDialog> with SingleTicker
     if (text.isNotEmpty && field.key == 'recurrenceInterval' && (int.tryParse(text) ?? 0) < 1) {
       return context.l10n.positiveInterval;
     }
-    if (text.isNotEmpty && field.kind == FieldKind.date && DateTime.tryParse(text) == null) {
+    if (text.isNotEmpty && field.kind == FieldKind.date && parseDate(text) == null) {
       if (!field.required && text == widget.entry?.data[field.key] &&
           !(field.key == 'renewalDate' && _booleans['createRenewalReminder'] == true)) {
         return null;
@@ -841,7 +852,8 @@ class _EntryEditorDialogState extends State<EntryEditorDialog> with SingleTicker
         final originalDueDate = widget.entry?.data['dueDate'];
         final existingAnchor = widget.entry?.data['recurrenceAnchorDate'];
         result['recurrenceAnchorDate'] =
-            existingAnchor != null && originalDueDate == result['dueDate'] ? existingAnchor : result['dueDate'];
+            existingAnchor is String && parseDate(existingAnchor) != null && originalDueDate == result['dueDate']
+                ? existingAnchor : result['dueDate'];
       }
       if (_entityChanged) {
         result.remove('entityType');

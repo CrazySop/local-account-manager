@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Local Account Manager",
+  "description": "Choose a matching login from your unlocked local vault. No background page monitoring.",
+  "version": "0.1.1",
+  "minimum_chrome_version": "106",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqTrbDRiPjdESHRlTKrczSVt2uxBmg7ODs3FXjdW6F1ejBdEcPf0Q3yaNisdjOoqzuYZU/7kuJF5C29A75Ea2mmemGj8kSZmYGLmd42YemBhS+GMwCbcNdfIy/0aC8UcDDAWeT8hJMXeJcHbBapA+XbN54EMetB6geMXMrDQtQo/anRY6Tr66mci5hTbqU8ItZzl8ySLeFZb5JrOBXCk386J0Ek7mBqZgDfi2nbCVqiJbwRTnRd0u2NSLxOpEaZWI//2sEyqKtKbTdxVNvz5WGXK5DVug0Uv3KQAKGXHdj0l/mm5BPFI4Ek4VsknInMxWbxGlStCKKMhRzAx09ZY4hQIDAQAB",
+  "action": {"default_popup": "popup.html", "default_title": "Local Account Manager"},
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "incognito": "not_allowed",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src http://127.0.0.1:*; form-action 'none'; base-uri 'none'"
+  }
+}

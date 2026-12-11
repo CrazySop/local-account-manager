@@ -1,5 +1,12 @@
 {
   "@@locale": "zh",
+  "browserLink": "浏览器连接",
+  "browserHint": "为本次解锁配对 Chrome 或 Edge。",
+  "browserHelp": "开启连接后，将配对码粘贴到配套浏览器扩展。配对码可以访问对应网站的账号，请勿分享。锁定保险库或满 15 分钟即断开。",
+  "pairCode": "本次连接的配对码",
+  "copyPairCode": "复制配对码",
+  "browserStart": "开启连接",
+  "browserStop": "断开连接",
   "useNewMaster": "主密码已修改。请用新密码解锁。",
   "useOriginalMaster": "修改未完成。请用原主密码解锁。",
   "recoverLocalCopy": "用当前输入的密码恢复本地副本",

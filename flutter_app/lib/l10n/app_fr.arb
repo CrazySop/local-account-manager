@@ -1,5 +1,12 @@
 {
   "@@locale": "fr",
+  "browserLink": "Connexion au navigateur",
+  "browserHint": "Associez Chrome ou Edge pour cette session.",
+  "browserHelp": "Activez la connexion et collez le code dans l’extension. Ce code donne accès aux identifiants du site : ne le partagez pas. Le verrouillage du coffre ou un délai de 15 minutes met fin à la connexion.",
+  "pairCode": "Code de cette session",
+  "copyPairCode": "Copier le code",
+  "browserStart": "Activer la connexion",
+  "browserStop": "Déconnecter",
   "useNewMaster": "Mot de passe modifié. Utilisez votre nouveau mot de passe principal.",
   "useOriginalMaster": "Modification non terminée. Utilisez votre ancien mot de passe principal.",
   "recoverLocalCopy": "Restaurer la copie locale avec le mot de passe saisi",

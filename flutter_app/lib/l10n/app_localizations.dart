@@ -109,6 +109,48 @@ abstract class AppLocalizations {
     Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
   ];
 
+  /// No description provided for @browserLink.
+  ///
+  /// In zh, this message translates to:
+  /// **'浏览器连接'**
+  String get browserLink;
+
+  /// No description provided for @browserHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'为本次解锁配对 Chrome 或 Edge。'**
+  String get browserHint;
+
+  /// No description provided for @browserHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'开启连接后，将配对码粘贴到配套浏览器扩展。配对码可以访问对应网站的账号，请勿分享。锁定保险库或满 15 分钟即断开。'**
+  String get browserHelp;
+
+  /// No description provided for @pairCode.
+  ///
+  /// In zh, this message translates to:
+  /// **'本次连接的配对码'**
+  String get pairCode;
+
+  /// No description provided for @copyPairCode.
+  ///
+  /// In zh, this message translates to:
+  /// **'复制配对码'**
+  String get copyPairCode;
+
+  /// No description provided for @browserStart.
+  ///
+  /// In zh, this message translates to:
+  /// **'开启连接'**
+  String get browserStart;
+
+  /// No description provided for @browserStop.
+  ///
+  /// In zh, this message translates to:
+  /// **'断开连接'**
+  String get browserStop;
+
   /// No description provided for @useNewMaster.
   ///
   /// In zh, this message translates to:

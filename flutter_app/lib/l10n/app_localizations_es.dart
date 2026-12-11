@@ -10,6 +10,28 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
+  String get browserLink => 'Conexión del navegador';
+
+  @override
+  String get browserHint => 'Vincula Chrome o Edge durante esta sesión.';
+
+  @override
+  String get browserHelp =>
+      'Activa la conexión y pega el código en la extensión. El código permite acceder a las cuentas del sitio; no lo compartas. La conexión termina al bloquear la bóveda o al cabo de 15 minutos.';
+
+  @override
+  String get pairCode => 'Código de esta sesión';
+
+  @override
+  String get copyPairCode => 'Copiar código';
+
+  @override
+  String get browserStart => 'Activar conexión';
+
+  @override
+  String get browserStop => 'Desconectar';
+
+  @override
   String get useNewMaster =>
       'Contraseña cambiada. Usa la nueva contraseña maestra.';
 

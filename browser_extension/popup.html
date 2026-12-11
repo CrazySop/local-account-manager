@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Local Account Manager</title>
+<link rel="stylesheet" href="popup.css">
+<main>
+  <header><small>LOCAL ACCOUNT MANAGER</small><h1 data-msg="title">Site logins</h1></header>
+  <output id="site" dir="ltr"></output>
+  <fieldset id="panel" disabled>
+    <section id="pair" hidden>
+      <label for="code" data-msg="pairHint"></label>
+      <input id="code" type="password" maxlength="50" autocomplete="off" spellcheck="false">
+      <button id="connect" data-msg="connect"></button>
+    </section>
+    <section id="accounts" hidden>
+      <label for="items" data-msg="choose"></label><select id="items"></select>
+      <button id="fill" data-msg="fill"></button>
+      <div class="row"><button id="new" class="light" data-msg="new"></button><button id="edit" class="light" data-msg="edit"></button></div>
+      <button id="forget" class="link" data-msg="forget"></button>
+    </section>
+    <section id="editor" hidden>
+      <label for="user" data-msg="user"></label><input id="user" maxlength="512" autocomplete="off" spellcheck="false">
+      <label for="pass" data-msg="pass"></label><input id="pass" type="password" maxlength="4096" autocomplete="new-password" aria-describedby="editorHint">
+      <p id="editorHint"></p>
+      <button id="save" aria-describedby="editorHint"></button><button id="cancel" class="link" data-msg="cancel"></button>
+    </section>
+  </fieldset>
+  <p id="status" role="status" aria-live="polite"></p>
+</main>
+<script type="module" src="popup.mjs"></script>
+</html>

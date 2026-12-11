@@ -10,6 +10,28 @@ class AppLocalizationsJa extends AppLocalizations {
   AppLocalizationsJa([String locale = 'ja']) : super(locale);
 
   @override
+  String get browserLink => 'ブラウザー接続';
+
+  @override
+  String get browserHint => 'このセッションで Chrome または Edge をペアリングします。';
+
+  @override
+  String get browserHelp =>
+      '接続を有効にして、専用の拡張機能にペアリングコードを貼り付けてください。このコードで該当サイトのログイン情報にアクセスできます。共有しないでください。保管庫をロックするか、15 分経過すると切断されます。';
+
+  @override
+  String get pairCode => 'このセッションのペアリングコード';
+
+  @override
+  String get copyPairCode => 'ペアリングコードをコピー';
+
+  @override
+  String get browserStart => '接続を有効にする';
+
+  @override
+  String get browserStop => '切断';
+
+  @override
   String get useNewMaster => '変更が完了しました。新しいマスターパスワードで解除してください。';
 
   @override

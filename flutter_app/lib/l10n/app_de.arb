@@ -1,5 +1,12 @@
 {
   "@@locale": "de",
+  "browserLink": "Browserverbindung",
+  "browserHint": "Chrome oder Edge für diese Sitzung koppeln.",
+  "browserHelp": "Aktiviere die Verbindung und füge den Kopplungscode in die Erweiterung ein. Der Code erlaubt Zugriff auf passende Logins. Nicht weitergeben. Beim Sperren oder nach 15 Minuten endet die Verbindung.",
+  "pairCode": "Kopplungscode dieser Sitzung",
+  "copyPairCode": "Kopplungscode kopieren",
+  "browserStart": "Verbindung aktivieren",
+  "browserStop": "Trennen",
   "useNewMaster": "Passwort geändert. Verwenden Sie Ihr neues Master-Passwort.",
   "useOriginalMaster": "Änderung nicht abgeschlossen. Verwenden Sie Ihr bisheriges Master-Passwort.",
   "recoverLocalCopy": "Lokale Kopie mit dem eingegebenen Passwort wiederherstellen",

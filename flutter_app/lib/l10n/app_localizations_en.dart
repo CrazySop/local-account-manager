@@ -10,6 +10,28 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get browserLink => 'Browser connection';
+
+  @override
+  String get browserHint => 'Pair Chrome or Edge for this unlocked session.';
+
+  @override
+  String get browserHelp =>
+      'Enable the connection, then paste the pairing code into the companion extension. The code can access matching logins; do not share it. Locking the vault or 15 minutes passing disconnects it.';
+
+  @override
+  String get pairCode => 'Session pairing code';
+
+  @override
+  String get copyPairCode => 'Copy pairing code';
+
+  @override
+  String get browserStart => 'Enable connection';
+
+  @override
+  String get browserStop => 'Disconnect';
+
+  @override
   String get useNewMaster =>
       'Password changed. Unlock with your new master password.';
 

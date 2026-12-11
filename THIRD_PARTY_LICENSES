@@ -3,7 +3,14 @@ THIRD_PARTY_LICENSES — 本地账号管理器
 
 本文件摘录主要依赖及 Linux 平台相关的许可文本，不是所有传递依赖的清单。
 应用本体为内部使用软件；第三方代码仍按各自许可证授权。MPL-2.0 不是宽松许可证。
-Windows 包另附 FLUTTER_NOTICES.txt，是该构建 NOTICES.Z 的原文解压件。
+Windows 包的 Flutter 许可资源为 data/flutter_assets/NOTICES.Z，可从应用内查看。
+
+Windows x64: Microsoft Visual C++ Runtime
+----------------------------------------
+The app-local release DLLs are unmodified Microsoft Visual Studio 2022
+redistributables. They are covered by the Microsoft Software License Terms,
+not by the open-source licenses in this file. Redistributable file list:
+https://learn.microsoft.com/visualstudio/releases/2022/redistribution
 
 Noto Sans SC（简体中文可变字体）
 -----------------------------

@@ -4,6 +4,8 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
 import '../l10n/language.dart';
+import '../state/browser_bridge.dart';
+import 'browser_pair_dialog.dart';
 import 'form_message.dart';
 import '../state/vault_controller.dart';
 import 'app_motion.dart';
@@ -13,15 +15,19 @@ import 'settings_workspace.dart';
 import 'vault_tools.dart' show VaultToolPage;
 
 class SettingsPage extends StatelessWidget {
-  const SettingsPage({super.key, required this.controller});
+  const SettingsPage({super.key, required this.controller, this.browser});
 
   final VaultController controller;
+  final BrowserBridge? browser;
 
   @override
   Widget build(BuildContext context) {
     return SettingsWorkspace(
       path: controller.store.path,
       onLock: controller.lock,
+      onBrowser: browser == null ? null : () => showVaultDialog<void>(
+        context: context, builder: (_) => BrowserPairDialog(bridge: browser!),
+      ),
       onPassword: () => _changePassword(context),
       onTool: (tool) => Navigator.of(context).push(vaultPageRoute<void>(
         context, (_) => VaultToolPage(controller: controller, tool: tool),

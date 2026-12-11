@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:account_manager/core/vault_error.dart';
 import 'package:account_manager/core/vault_models.dart';
 import 'package:account_manager/l10n/amount_input.dart';
 import 'package:account_manager/l10n/app_localizations.dart';
@@ -221,6 +222,10 @@ void main() {
     }
     expect(parseAmount('9,99', 'en'), isNull);
     expect(parseAmount('9.99', 'de'), 9.99);
+    expect(parseAmount('12.000', 'en'), 12);
+    expect(parseAmount('-12.345', 'de'), isNull);
+    expect(parseAmount('-12,345', 'de'), -12.345);
+    expect(parseAmount('12000', 'es'), 12000);
     expect(parseAmount(displayAmount(0.000000123, 'fr'), 'fr'), 0.000000123);
   });
 
@@ -236,7 +241,8 @@ void main() {
 
   for (final tag in ['de', 'fr', 'es']) {
     testWidgets('F3 $tag: invalid amount explains format; 9,99 survives save and unlock as a number', (t) async {
-      final c = await open(t, LanguagePreference(initial: tag));
+      final language = LanguagePreference(initial: tag);
+      final c = await open(t, language);
       final entry = (await t.runAsync(() => c.saveEntry(VaultEntryType.subscription, {'serviceName':'fixture'})))!;
       final ctx = t.element(find.byType(Scaffold).first);
       final l = ctx.l10n;
@@ -246,11 +252,23 @@ void main() {
       await t.pumpAndSettle();
       final amount = find.byWidgetPredicate((w) => w is TextField && w.decoration?.labelText == l.cost);
       final save = find.widgetWithText(FilledButton, l.save);
-      await t.enterText(amount, '1.234,56');
-      await t.tap(save);
-      await t.pumpAndSettle();
-      expect(find.textContaining(l.amountFormat), findsWidgets);
-      expect(c.data.activeEntries().single.data.containsKey('cost'), false);
+      for (final ambiguous in ['1.234,56', '12.000']) {
+        await t.enterText(amount, ambiguous);
+        await t.tap(save);
+        await t.pumpAndSettle();
+        expect(find.textContaining(l.amountFormat), findsWidgets);
+        expect(c.data.activeEntries().single.data.containsKey('cost'), false);
+      }
+      if (tag == 'de') {
+        await language.select('en');
+        await t.pumpAndSettle();
+        await t.tap(find.widgetWithText(FilledButton, ctx.l10n.save));
+        await t.pumpAndSettle();
+        expect(find.textContaining(ctx.l10n.amountFormat), findsWidgets);
+        expect(c.data.activeEntries().single.data.containsKey('cost'), false);
+        await language.select(tag);
+        await t.pumpAndSettle();
+      }
       await t.enterText(amount, '9,99');
       await finishSave(t, save);
       await c.lock();
@@ -258,6 +276,37 @@ void main() {
       expect(c.entriesOf(VaultEntryType.subscription).single.data['cost'], 9.99);
     });
   }
+
+  testWidgets('an imported impossible due date stays visible and cannot complete or advance a reminder', (t) async {
+    final c = await open(t, LanguagePreference(initial: 'en'));
+    final source = VaultController(MemoryVaultStore());
+    addTearDown(source.dispose);
+    const raw = '2024-02-31';
+    await t.runAsync(() async {
+      await source.createVault('synthetic-import');
+      await source.saveEntry(VaultEntryType.reminder, {
+        'title': 'synthetic reminder', 'dueDate': raw, 'recurrence': 'monthly', 'status': 'open',
+      });
+      await c.importBackup(await source.exportText(), 'synthetic-import', ImportMode.merge);
+    });
+    final entry = c.entriesOf(VaultEntryType.reminder).single;
+    final ctx = t.element(find.byType(Scaffold).first);
+    expect(displayDate(ctx, entry.data['dueDate'] as String), raw);
+    await t.runAsync(() async {
+      await expectLater(c.completeReminder(entry.id), throwsA(isA<VaultException>()));
+      await c.lock();
+      await c.unlock('only-test-vault');
+    });
+    final reopened = c.entriesOf(VaultEntryType.reminder).single;
+    expect(reopened.data, entry.data);
+    expect(reopened.revision, entry.revision);
+    editEntry(ctx, c, reminderConfig, entry: reopened);
+    await t.pumpAndSettle();
+    await t.tap(find.widgetWithText(FilledButton, ctx.l10n.save));
+    await t.pumpAndSettle();
+    expect(find.textContaining(ctx.l10n.invalidDate), findsWidgets);
+    expect(find.text(raw), findsWidgets);
+  });
 
   testWidgets('F5 dashboard excludes known inactive statuses; clearing an optional date removes only that date', (t) async {
     final c = await open(t, LanguagePreference(initial: 'en'));

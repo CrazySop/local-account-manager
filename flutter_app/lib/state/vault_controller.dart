@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:cryptography/cryptography.dart';
 import 'package:flutter/foundation.dart';
 
+import '../core/browser_origin.dart';
 import '../core/recurrence.dart';
 import '../core/vault_crypto.dart';
 import '../core/vault_error.dart';
@@ -179,6 +180,36 @@ class VaultController extends ChangeNotifier {
     return entry;
   }
 
+  /// Browser edits run against the latest queued revision, not the popup's snapshot.
+  Future<void> saveBrowserLogin(String origin, String username, String password, {
+    String? id, int? revision, required void Function() checkConnection,
+  }) => _serial((session) async {
+    _requireUnlocked();
+    checkConnection();
+    if (browserOrigin(origin) != origin || username.trim().isEmpty || username.length > 512 ||
+        password.isEmpty || password.length > 4096 || (id == null) != (revision == null)) {
+      throw const VaultException('记录状态已改变，请重新打开');
+    }
+    final draft = _draft();
+    final entry = id == null ? null : _entryForChange(draft, id, revision);
+    if (entry == null) {
+      if (draft.activeEntries(VaultEntryType.credential).any((e) =>
+          browserOrigin(e.data['url']) == origin && e.data['username'] == username)) {
+        throw const VaultException('记录状态已改变，请重新打开');
+      }
+      draft.upsert(VaultEntryType.credential, {
+        'title': origin.substring(8), 'url': origin, 'username': username, 'password': password,
+      });
+    } else {
+      if (entry.type != VaultEntryType.credential || browserOrigin(entry.data['url']) != origin ||
+          entry.data['username'] != username) {
+        throw const VaultException('记录状态已改变，请重新打开');
+      }
+      draft.upsert(entry.type, {...entry.data, 'password': password}, id: entry.id);
+    }
+    await _commit(draft, session, checkConnection: checkConnection);
+  });
+
   /// Toggle only the star on the latest queued revision, never a captured form.
   Future<void> toggleFavorite(String id) => _mutateAndSave((draft) {
     final entry = _entryForChange(draft, id, null);
@@ -238,10 +269,13 @@ class VaultController extends ChangeNotifier {
       final recurrence = (values['recurrence'] as String?) ?? 'none';
       final interval = (values['recurrenceInterval'] as num?)?.toInt() ?? 1;
       final dueDate = parseDate(values['dueDate'] as String?);
-      if (recurrence == 'none' || dueDate == null) {
+      if (dueDate == null) throw const VaultException('日期格式无效');
+      if (recurrence == 'none') {
         values['status'] = 'done';
       } else {
-        final anchor = parseDate(values['recurrenceAnchorDate'] as String?) ?? dueDate;
+        final rawAnchor = values['recurrenceAnchorDate'] as String?;
+        final anchor = rawAnchor == null || rawAnchor.isEmpty ? dueDate : parseDate(rawAnchor);
+        if (anchor == null) throw const VaultException('日期格式无效');
         final next = nextOccurrence(
           dueDate: dueDate,
           recurrence: recurrence,
@@ -385,9 +419,14 @@ class VaultController extends ChangeNotifier {
     return result;
   });
 
-  Future<void> _commit(VaultData draft, int session) async {
+  Future<void> _commit(VaultData draft, int session, {void Function()? checkConnection}) async {
     final envelope = await VaultCrypto.encryptData(data: draft, key: _key!, kdfParams: _kdfParams!);
-    await _writeInSession(envelope, session);
+    void check() {
+      _checkSession(session);
+      checkConnection?.call();
+    }
+    check();
+    await store.writeEnvelope(envelope, beforeCommit: check);
     _checkSession(session);
     _data = draft;
     _envelope = envelope;

@@ -1,9 +1,11 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../l10n/language.dart';
 import '../l10n/schema_labels.dart';
 import '../core/recurrence.dart';
 import '../core/vault_models.dart';
+import '../state/browser_bridge.dart';
 import '../state/vault_controller.dart';
 import 'app_motion.dart';
 import 'activity_panel.dart';
@@ -29,6 +31,22 @@ class _HomeShellState extends State<HomeShell> {
   int _index = 0;
   int _direction = 1;
   final _search = TextEditingController();
+  BrowserBridge? _browser;
+
+  @override
+  void initState() {
+    super.initState();
+    if (defaultTargetPlatform == TargetPlatform.windows) _browser = BrowserBridge(widget.controller);
+  }
+
+  @override
+  void didUpdateWidget(HomeShell oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (_browser != null && oldWidget.controller != widget.controller) {
+      _browser!.dispose();
+      _browser = BrowserBridge(widget.controller);
+    }
+  }
 
   static final _sections = <_Section>[
     _Section('总览', Icons.dashboard_outlined, null),
@@ -56,6 +74,7 @@ class _HomeShellState extends State<HomeShell> {
 
   @override
   void dispose() {
+    _browser?.dispose();
     _search.dispose();
     super.dispose();
   }
@@ -212,7 +231,7 @@ class _HomeShellState extends State<HomeShell> {
     if (_index == 1) {
       return GlobalSearchPage(controller: widget.controller);
     }
-    return SettingsPage(controller: widget.controller);
+    return SettingsPage(controller: widget.controller, browser: _browser);
   }
 }
 
@@ -431,11 +450,11 @@ class DashboardPage extends StatelessWidget {
     final reminders = controller.upcomingReminders();
     final today = DateTime.now();
     final todayOnly = DateTime(today.year, today.month, today.day);
-    final overdue = reminders.where((entry) => _daysUntil(entry, todayOnly) < 0).length;
+    final overdue = reminders.where((entry) => (_daysUntil(entry, todayOnly) ?? 0) < 0).length;
     final dueToday = reminders.where((entry) => _daysUntil(entry, todayOnly) == 0).length;
     final next7 = reminders.where((entry) {
       final days = _daysUntil(entry, todayOnly);
-      return days >= 0 && days <= 7;
+      return days != null && days >= 0 && days <= 7;
     }).length;
     final renewals30 = _renewalsWithin30().length;
 
@@ -562,7 +581,7 @@ class DashboardPage extends StatelessWidget {
               for (final entry in visible)
                 ListTile(
                   dense: true, minTileHeight: 48,
-                  leading: Icon(_daysUntil(entry, today) < 0 ? Icons.warning_amber : Icons.schedule_outlined),
+                  leading: Icon((_daysUntil(entry, today) ?? 0) < 0 ? Icons.warning_amber : Icons.schedule_outlined),
                   title: Text(reminderConfig.titleOf(entry, context.l10n)),
                   subtitle: Text(_dueText(context, entry, today)),
                   trailing: IconButton(
@@ -606,17 +625,15 @@ class DashboardPage extends StatelessWidget {
     ];
   }
 
-  int _daysUntil(VaultEntry entry, DateTime today) {
+  int? _daysUntil(VaultEntry entry, DateTime today) {
     final date = parseDate(entry.data['dueDate'] as String?);
-    if (date == null) {
-      return 9999;
-    }
-    return calendarDaysBetween(today, date);
+    return date == null ? null : calendarDaysBetween(today, date);
   }
 
   String _dueText(BuildContext context, VaultEntry entry, DateTime today) {
     final days = _daysUntil(entry, today);
     final date = displayDate(context, entry.data['dueDate'] as String?);
+    if (days == null) return date.isEmpty ? context.l10n.invalidDate : '$date · ${context.l10n.invalidDate}';
     if (days < 0) {
       return context.l10n.daysLate(date, -days);
     }

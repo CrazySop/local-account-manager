@@ -1,5 +1,12 @@
 {
   "@@locale": "en",
+  "browserLink": "Browser connection",
+  "browserHint": "Pair Chrome or Edge for this unlocked session.",
+  "browserHelp": "Enable the connection, then paste the pairing code into the companion extension. The code can access matching logins; do not share it. Locking the vault or 15 minutes passing disconnects it.",
+  "pairCode": "Session pairing code",
+  "copyPairCode": "Copy pairing code",
+  "browserStart": "Enable connection",
+  "browserStop": "Disconnect",
   "useNewMaster": "Password changed. Unlock with your new master password.",
   "useOriginalMaster": "Password change did not finish. Use your original master password.",
   "recoverLocalCopy": "Restore local copy with the entered password",

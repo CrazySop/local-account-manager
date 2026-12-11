@@ -1,5 +1,12 @@
 {
   "@@locale": "es",
+  "browserLink": "Conexión del navegador",
+  "browserHint": "Vincula Chrome o Edge durante esta sesión.",
+  "browserHelp": "Activa la conexión y pega el código en la extensión. El código permite acceder a las cuentas del sitio; no lo compartas. La conexión termina al bloquear la bóveda o al cabo de 15 minutos.",
+  "pairCode": "Código de esta sesión",
+  "copyPairCode": "Copiar código",
+  "browserStart": "Activar conexión",
+  "browserStop": "Desconectar",
   "useNewMaster": "Contraseña cambiada. Usa la nueva contraseña maestra.",
   "useOriginalMaster": "El cambio no se completó. Usa la contraseña maestra anterior.",
   "recoverLocalCopy": "Restaurar la copia local con la contraseña introducida",

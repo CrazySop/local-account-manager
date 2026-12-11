@@ -10,6 +10,28 @@ class AppLocalizationsKo extends AppLocalizations {
   AppLocalizationsKo([String locale = 'ko']) : super(locale);
 
   @override
+  String get browserLink => '브라우저 연결';
+
+  @override
+  String get browserHint => '이번 세션에서 Chrome 또는 Edge를 연결합니다.';
+
+  @override
+  String get browserHelp =>
+      '연결을 켠 뒤 확장 프로그램에 페어링 코드를 붙여 넣으세요. 이 코드는 해당 사이트의 로그인 정보에 접근할 수 있으므로 공유하지 마세요. 금고를 잠그거나 15분이 지나면 연결이 종료됩니다.';
+
+  @override
+  String get pairCode => '세션 페어링 코드';
+
+  @override
+  String get copyPairCode => '페어링 코드 복사';
+
+  @override
+  String get browserStart => '연결 켜기';
+
+  @override
+  String get browserStop => '연결 끊기';
+
+  @override
   String get useNewMaster => '변경을 완료했습니다. 새 마스터 비밀번호로 잠금을 해제하세요.';
 
   @override

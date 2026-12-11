@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 
+import '../core/recurrence.dart';
 import '../core/vault_models.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/language.dart';
@@ -197,7 +198,7 @@ String detailText(AppLocalizations l, VaultEntry entry, String key, String value
 }
 
 String displayDate(BuildContext context, String? raw) {
-  final parsed = raw == null ? null : DateTime.tryParse(raw);
+  final parsed = parseDate(raw);
   return parsed == null ? raw ?? '' : MaterialLocalizations.of(context).formatShortDate(parsed);
 }
 

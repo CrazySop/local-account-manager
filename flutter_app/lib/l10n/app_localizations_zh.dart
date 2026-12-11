@@ -10,6 +10,28 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
+  String get browserLink => '浏览器连接';
+
+  @override
+  String get browserHint => '为本次解锁配对 Chrome 或 Edge。';
+
+  @override
+  String get browserHelp =>
+      '开启连接后，将配对码粘贴到配套浏览器扩展。配对码可以访问对应网站的账号，请勿分享。锁定保险库或满 15 分钟即断开。';
+
+  @override
+  String get pairCode => '本次连接的配对码';
+
+  @override
+  String get copyPairCode => '复制配对码';
+
+  @override
+  String get browserStart => '开启连接';
+
+  @override
+  String get browserStop => '断开连接';
+
+  @override
   String get useNewMaster => '主密码已修改。请用新密码解锁。';
 
   @override
@@ -921,6 +943,28 @@ class AppLocalizationsZh extends AppLocalizations {
 /// The translations for Chinese, using the Han script (`zh_Hant`).
 class AppLocalizationsZhHant extends AppLocalizationsZh {
   AppLocalizationsZhHant() : super('zh_Hant');
+
+  @override
+  String get browserLink => '瀏覽器連線';
+
+  @override
+  String get browserHint => '為本次解鎖配對 Chrome 或 Edge。';
+
+  @override
+  String get browserHelp =>
+      '開啟連線後，將配對碼貼到配套瀏覽器擴充功能。配對碼能存取對應網站的帳號，請勿分享。鎖定保險庫或滿 15 分鐘即中斷。';
+
+  @override
+  String get pairCode => '本次連線的配對碼';
+
+  @override
+  String get copyPairCode => '複製配對碼';
+
+  @override
+  String get browserStart => '開啟連線';
+
+  @override
+  String get browserStop => '中斷連線';
 
   @override
   String get useNewMaster => '主密碼已修改。請用新密碼解鎖。';

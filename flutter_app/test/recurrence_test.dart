@@ -2,6 +2,14 @@ import 'package:account_manager/core/recurrence.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('rejects overflowing calendar components without rejecting leap days or valid UTC offsets', () {
+    for (final invalid in ['2024-02-31', '2023-02-29', '2024-00-01', '2024-13-01', '2024-01-00T12:00:00Z']) {
+      expect(parseDate(invalid), isNull, reason: invalid);
+    }
+    expect(parseDate('2024-02-29'), DateTime(2024, 2, 29));
+    expect(parseDate('2024-03-01T00:15:00+02:00'), DateTime.utc(2024, 2, 29, 22, 15));
+  });
+
   test('monthly recurrence keeps anchored day after short months', () {
     final anchor = DateTime(2026, 1, 31);
     final first = nextOccurrence(

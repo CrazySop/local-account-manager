@@ -10,6 +10,28 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
+  String get browserLink => 'Connexion au navigateur';
+
+  @override
+  String get browserHint => 'Associez Chrome ou Edge pour cette session.';
+
+  @override
+  String get browserHelp =>
+      'Activez la connexion et collez le code dans l’extension. Ce code donne accès aux identifiants du site : ne le partagez pas. Le verrouillage du coffre ou un délai de 15 minutes met fin à la connexion.';
+
+  @override
+  String get pairCode => 'Code de cette session';
+
+  @override
+  String get copyPairCode => 'Copier le code';
+
+  @override
+  String get browserStart => 'Activer la connexion';
+
+  @override
+  String get browserStop => 'Déconnecter';
+
+  @override
   String get useNewMaster =>
       'Mot de passe modifié. Utilisez votre nouveau mot de passe principal.';
 

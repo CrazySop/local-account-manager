@@ -20,9 +20,11 @@ class SettingsWorkspace extends StatefulWidget {
     required this.onExport,
     required this.onImport,
     required this.onLicenses,
+    this.onBrowser,
   });
 
   final String path;
+  final VoidCallback? onBrowser;
   final VoidCallback onLock, onPassword, onExport, onImport, onLicenses;
   final ValueChanged<VaultTool> onTool;
 
@@ -63,6 +65,8 @@ class _SettingsWorkspaceState extends State<SettingsWorkspace> {
                 () => widget.onTool(VaultTool.trash),
               ),
               _ActionRow(WardIcons.rekey, context.l10n.changeMaster, context.l10n.changeHint, widget.onPassword),
+              if (widget.onBrowser case final action?)
+                _ActionRow(Icons.web_outlined, context.l10n.browserLink, context.l10n.browserHint, action),
             ],
           ),
         ),

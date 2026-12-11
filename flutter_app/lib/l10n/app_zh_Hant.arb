@@ -1,5 +1,12 @@
 {
   "@@locale": "zh_Hant",
+  "browserLink": "瀏覽器連線",
+  "browserHint": "為本次解鎖配對 Chrome 或 Edge。",
+  "browserHelp": "開啟連線後，將配對碼貼到配套瀏覽器擴充功能。配對碼能存取對應網站的帳號，請勿分享。鎖定保險庫或滿 15 分鐘即中斷。",
+  "pairCode": "本次連線的配對碼",
+  "copyPairCode": "複製配對碼",
+  "browserStart": "開啟連線",
+  "browserStop": "中斷連線",
   "useNewMaster": "主密碼已修改。請用新密碼解鎖。",
   "useOriginalMaster": "修改未完成。請用原主密碼解鎖。",
   "recoverLocalCopy": "用目前輸入的密碼還原本機副本",

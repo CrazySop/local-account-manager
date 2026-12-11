@@ -78,8 +78,17 @@ String formatDate(String? isoDate) {
   return isoDate.length >= 10 ? isoDate.substring(0, 10) : isoDate;
 }
 
+final _calendarPrefix = RegExp(r'^([+-]?\d{4,6})-?(\d{2})-?(\d{2})(?=$|[ T])');
+
 DateTime? parseDate(String? value) {
-  if (value == null || value.isEmpty) {
+  if (value == null) return null;
+  final parts = _calendarPrefix.matchAsPrefix(value);
+  if (parts == null) return null;
+  // Check the written day before applying a timestamp's UTC offset. Dart
+  // otherwise normalizes impossible dates, e.g. February 31 becomes March 2.
+  final day = DateTime.tryParse('${parts[0]}T00:00:00Z');
+  if (day == null || day.year != int.parse(parts[1]!) ||
+      day.month != int.parse(parts[2]!) || day.day != int.parse(parts[3]!)) {
     return null;
   }
   return DateTime.tryParse(value);
